@@ -1,0 +1,74 @@
+export interface AstroImage {
+  id: string;
+  title: string;
+  objectName: string;
+  imagePath: string;
+}
+
+export interface CelestialObject {
+  id: string;
+  name: string;
+  type: {
+    id: string;
+    name: string;
+  };
+  subType: {
+    id: string;
+  };
+  crossIdentification: {
+    name: string;
+    catalogId: string | null;
+  }[];
+  position: {
+    equatorial: {
+      rightAscension: {
+        hours: string;
+        string: string;
+      };
+      declination: {
+        degrees: string;
+        string: string;
+      };
+    };
+    constellation: {
+      id: string;
+      short: string;
+      name: string;
+    };
+  };
+}
+
+export interface MoonPhaseData {
+  phase: {
+    angle: number;
+    fraction: number;
+    stage: number;
+    name: string;
+  };
+  coordinates: {
+    rightAscension: {
+      hours: number;
+      minutes: number;
+      seconds: number;
+      string: string;
+    };
+    declination: {
+      degrees: number;
+      arcminutes: number;
+      arcseconds: number;
+      string: string;
+    };
+  };
+  distance: {
+    km: number;
+    miles: number;
+  };
+  illumination: number;
+  observer: {
+    location: {
+      longitude: number;
+      latitude: number;
+    };
+    date: string;
+  };
+}
