@@ -13,7 +13,15 @@ import GalleryTabs from "../components/GalleryTabs";
         <title>TerraAstra - Astrophotography Gallery</title>
     </head>
     <body class="bg-slate-950 text-white" style={{ margin: 0, padding: 0 }}>
-        <div class="min-h-screen" style={{ margin: 0 }}>
+        <div
+            style={{
+                display: "flex",
+                flexDirection: "column",
+                minHeight: "100vh",
+                margin: 0,
+                padding: 0,
+            }}
+        >
             {/* Header/Navbar */}
             <header
                 style={{
@@ -26,11 +34,12 @@ import GalleryTabs from "../components/GalleryTabs";
                     width: "100%",
                     margin: 0,
                     padding: 0,
+                    flexShrink: 0,
                 }}
             >
                 <div
                     style={{
-                        maxWidth: "64rem",
+                        maxWidth: "100%",
                         margin: "0 auto",
                         padding: "1rem",
                         display: "flex",
@@ -52,18 +61,77 @@ import GalleryTabs from "../components/GalleryTabs";
             </header>
 
             {/* Main Content */}
-            <main class="max-w-6xl mx-auto px-4 py-12 space-y-16">
+            <main
+                style={{
+                    flex: 1,
+                    display: "flex",
+                    flexDirection: "column",
+                    width: "100%",
+                    margin: 0,
+                    padding: 0,
+                    overflow: "hidden",
+                }}
+            >
                 {/* Section: Tools */}
-                <section class="space-y-8">
-                    <h2 class="text-3xl font-bold">Astronomical Tools</h2>
-                    <ObjectSearch client:load />
-                    <MoonPhaseWidget client:load />
+                <section
+                    style={{
+                        flexShrink: 0,
+                        padding: "2rem 1rem",
+                        borderBottom: "1px solid rgba(51, 65, 85, 0.3)",
+                        margin: 0,
+                        width: "100%",
+                        boxSizing: "border-box",
+                    }}
+                >
+                    <div style={{ maxWidth: "64rem", margin: "0 auto" }}>
+                        <h2 class="text-3xl font-bold">Astronomical Tools</h2>
+                        <div
+                            style={{
+                                marginTop: "2rem",
+                                display: "flex",
+                                flexDirection: "column",
+                                gap: "2rem",
+                            }}
+                        >
+                            <ObjectSearch client:load />
+                            <MoonPhaseWidget client:load />
+                        </div>
+                    </div>
                 </section>
 
                 {/* Section: Gallery */}
-                <section class="space-y-8">
-                    <h2 class="text-3xl font-bold">Image Gallery</h2>
-                    <GalleryTabs client:load />
+                <section
+                    style={{
+                        flex: 1,
+                        display: "flex",
+                        flexDirection: "column",
+                        width: "100%",
+                        margin: 0,
+                        padding: "1.5rem 1rem",
+                        overflow: "hidden",
+                        boxSizing: "border-box",
+                        background: "rgba(30, 41, 59, 0.3)",
+                    }}
+                >
+                    <h2
+                        class="text-3xl font-bold"
+                        style={{ margin: 0, flexShrink: 0 }}
+                    >
+                        Image Gallery
+                    </h2>
+                    <div
+                        style={{
+                            marginTop: "2rem",
+                            flex: 1,
+                            overflow: "hidden",
+                            width: "100%",
+                            boxSizing: "border-box",
+                            margin: 0,
+                            padding: 0,
+                        }}
+                    >
+                        <GalleryTabs client:load />
+                    </div>
                 </section>
             </main>
         </div>

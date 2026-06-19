@@ -4,6 +4,9 @@
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
     gap: 1.5rem;
     width: 100%;
+    height: 100%;
+    auto-rows: max-content;
+    box-sizing: border-box;
 }
 
 /* Gallery Card */
@@ -63,6 +66,7 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
+    box-sizing: border-box;
 }
 
 .gallery-card:hover .card-overlay {
