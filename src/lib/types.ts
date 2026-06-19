@@ -2,7 +2,7 @@ export interface AstroImage {
   id: string;
   title: string; // Common name (e.g., "The Pillars of Creation")
   objectName: string; // Scientific name (e.g., "M16")
-  collection?: "messier" | "ngc" | "ic" | "other"; // Catalog
+  collections: ("messier" | "ngc" | "ic" | "other")[]; // Multiple catalogs (e.g., ["messier", "ngc"])
   imagePath: string; // Path to the edited image
   uploadedAt: string; // ISO timestamp
   width?: number;

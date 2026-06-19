@@ -2,6 +2,7 @@
 import ObjectSearch from "../components/ObjectSearch";
 import MoonPhaseWidget from "../components/MoonPhaseWidget";
 import UploadContainer from "../components/UploadContainer";
+import GalleryTabs from "../components/GalleryTabs";
 ---
 
 <!doctype html>
@@ -19,7 +20,7 @@ import UploadContainer from "../components/UploadContainer";
                     borderBottom: "1px solid rgba(51, 65, 85, 0.3)",
                     position: "sticky",
                     top: 0,
-                    zIndex: 40,
+                    zIndex: 10,
                     backgroundColor: "rgba(15, 23, 42, 0.98)",
                     backdropFilter: "blur(4px)",
                     width: "100%",
@@ -57,6 +58,12 @@ import UploadContainer from "../components/UploadContainer";
                     <h2 class="text-3xl font-bold">Astronomical Tools</h2>
                     <ObjectSearch client:load />
                     <MoonPhaseWidget client:load />
+                </section>
+
+                {/* Section: Gallery */}
+                <section class="space-y-8">
+                    <h2 class="text-3xl font-bold">Image Gallery</h2>
+                    <GalleryTabs client:load />
                 </section>
             </main>
         </div>

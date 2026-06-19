@@ -9,7 +9,7 @@ export type { AstroImage };
 export interface ImageUploadData {
   title: string; // Common name
   objectName: string; // Scientific name (M31, NGC224, etc.)
-  collection: "messier" | "ngc" | "ic" | "other";
+  collections: ("messier" | "ngc" | "ic" | "other")[]; // Multiple catalogs
   imageFile: File; // The edited image (WebP, PNG, JPEG)
 }
 
@@ -41,7 +41,7 @@ export async function storeUploadedImage(
     id: generateImageId(uploadData.objectName, timestamp),
     title: uploadData.title,
     objectName: uploadData.objectName,
-    collection: uploadData.collection,
+    collections: uploadData.collections,
     imagePath,
     uploadedAt: new Date().toISOString(),
     width,
@@ -136,8 +136,8 @@ export function validateImageUpload(data: Partial<ImageUploadData>): {
     errors.push("Scientific name is required");
   }
 
-  if (!data.collection) {
-    errors.push("Collection must be selected");
+  if (!data.collections || data.collections.length === 0) {
+    errors.push("At least one collection must be selected");
   }
 
   if (!data.imageFile) {

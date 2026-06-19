@@ -5,13 +5,20 @@ import type { ImageUploadData, AstroImage } from "../lib/image-storage";
 import { validateImageUpload } from "../lib/image-storage";
 import "./FormStyles.css";
 
+const COLLECTION_OPTIONS = [
+  { value: "messier", label: "Messier" },
+  { value: "ngc", label: "NGC (New General Catalogue)" },
+  { value: "ic", label: "IC (Index Catalogue)" },
+  { value: "other", label: "Other" },
+] as const;
+
 export default function ImageUploadForm({
   onUploadComplete,
 }: {
   onUploadComplete?: () => void;
 }) {
   const [formData, setFormData] = useState<Partial<ImageUploadData>>({
-    collection: "messier",
+    collections: [],
   });
   const [preview, setPreview] = useState<string | null>(null);
   const [errors, setErrors] = useState<string[]>([]);
@@ -26,6 +33,26 @@ export default function ImageUploadForm({
       ...prev,
       [name]: value,
     }));
+    setErrors([]);
+  };
+
+  const handleCollectionChange = (collection: string, isChecked: boolean) => {
+    setFormData((prev) => {
+      const collections = prev.collections || [];
+      if (isChecked) {
+        return {
+          ...prev,
+          collections: [...collections, collection] as typeof collections,
+        };
+      } else {
+        return {
+          ...prev,
+          collections: collections.filter(
+            (c) => c !== collection,
+          ) as typeof collections,
+        };
+      }
+    });
     setErrors([]);
   };
 
@@ -90,7 +117,10 @@ export default function ImageUploadForm({
       const uploadFormData = new FormData();
       uploadFormData.append("title", formData.title!);
       uploadFormData.append("objectName", formData.objectName!);
-      uploadFormData.append("collection", formData.collection!);
+      uploadFormData.append(
+        "collections",
+        JSON.stringify(formData.collections!),
+      );
       uploadFormData.append("imageFile", formData.imageFile!);
 
       const response = await fetch("/api/upload-image", {
@@ -111,7 +141,7 @@ export default function ImageUploadForm({
       window.dispatchEvent(new Event("image-uploaded"));
 
       // Reset form
-      setFormData({ collection: "messier" });
+      setFormData({ collections: [] });
       setPreview(null);
       setSuccess(true);
 
@@ -209,20 +239,42 @@ export default function ImageUploadForm({
           </p>
         </div>
 
-        {/* Collection */}
+        {/* Collections (Multiple) */}
         <div className="upload-form-group">
-          <label htmlFor="collection">Collection *</label>
-          <select
-            id="collection"
-            name="collection"
-            value={formData.collection || ""}
-            onChange={handleInputChange}
+          <label>Collections *</label>
+          <p>Select all catalogs this object belongs to</p>
+          <div
+            style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}
           >
-            <option value="messier">Messier</option>
-            <option value="ngc">NGC (New General Catalogue)</option>
-            <option value="ic">IC (Index Catalogue)</option>
-            <option value="other">Other</option>
-          </select>
+            {COLLECTION_OPTIONS.map((option) => (
+              <label
+                key={option.value}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "0.75rem",
+                  cursor: "pointer",
+                  padding: "0.5rem",
+                  borderRadius: "0.375rem",
+                  background: "rgba(51, 65, 85, 0.3)",
+                  transition: "background 0.2s",
+                }}
+              >
+                <input
+                  type="checkbox"
+                  value={option.value}
+                  checked={(formData.collections || []).includes(
+                    option.value as any,
+                  )}
+                  onChange={(e) =>
+                    handleCollectionChange(option.value, e.target.checked)
+                  }
+                  style={{ width: "1.125rem", height: "1.125rem" }}
+                />
+                <span>{option.label}</span>
+              </label>
+            ))}
+          </div>
         </div>
 
         {/* Submit Button */}

@@ -28,3 +28,7 @@ IMAGE_STORAGE.md
 IMPLEMENTATION_GUIDE.md
 QUICK_START.md
 ARCHITECTURE.md
+GALLERY_TABS.md
+
+# uploaded images and index - these are generated at runtime
+public/images/

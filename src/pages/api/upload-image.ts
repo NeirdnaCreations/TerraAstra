@@ -32,12 +32,26 @@ export const POST: APIRoute = async ({ request }) => {
     const imageFile = formData.get("imageFile") as File;
     const title = formData.get("title") as string;
     const objectName = formData.get("objectName") as string;
-    const collection = formData.get("collection") as string;
+    const collectionsStr = formData.get("collections") as string;
 
     // Validate required fields
-    if (!imageFile || !title || !objectName || !collection) {
+    if (!imageFile || !title || !objectName || !collectionsStr) {
       return new Response(
         JSON.stringify({ message: "Missing required fields" }),
+        { status: 400, headers: { "Content-Type": "application/json" } },
+      );
+    }
+
+    // Parse collections array
+    let collections: ("messier" | "ngc" | "ic" | "other")[] = [];
+    try {
+      collections = JSON.parse(collectionsStr);
+      if (!Array.isArray(collections) || collections.length === 0) {
+        throw new Error("Collections must be a non-empty array");
+      }
+    } catch {
+      return new Response(
+        JSON.stringify({ message: "Invalid collections format" }),
         { status: 400, headers: { "Content-Type": "application/json" } },
       );
     }
@@ -50,7 +64,7 @@ export const POST: APIRoute = async ({ request }) => {
     const uploadData = {
       title,
       objectName,
-      collection: collection as "messier" | "ngc" | "ic" | "other",
+      collections,
       imageFile,
     };
 

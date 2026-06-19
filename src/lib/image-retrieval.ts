@@ -1,19 +1,21 @@
-import type { AstroImage } from './types';
+import type { AstroImage } from "./types";
 
 /**
  * Load all stored images from the index
  */
-export async function getAllStoredImages(): Promise<(AstroImage & { apiData?: any })[]> {
+export async function getAllStoredImages(): Promise<
+  (AstroImage & { apiData?: any })[]
+> {
   try {
     // This is designed to work on both server and client
-    const response = await fetch('/images/index.json');
+    const response = await fetch("/images/index.json");
     if (!response.ok) {
-      console.warn('Image index not found');
+      console.warn("Image index not found");
       return [];
     }
     return await response.json();
   } catch (error) {
-    console.error('Failed to load image index:', error);
+    console.error("Failed to load image index:", error);
     return [];
   }
 }
@@ -22,22 +24,24 @@ export async function getAllStoredImages(): Promise<(AstroImage & { apiData?: an
  * Get images by collection
  */
 export async function getImagesByCollection(
-  collection: 'messier' | 'ngc' | 'ic' | 'other'
+  collection: "messier" | "ngc" | "ic" | "other",
 ): Promise<(AstroImage & { apiData?: any })[]> {
   const images = await getAllStoredImages();
-  return images.filter((img) => img.collection === collection);
+  return images.filter((img) => img.collections.includes(collection));
 }
 
 /**
  * Search images by object name or title
  */
-export async function searchImages(query: string): Promise<(AstroImage & { apiData?: any })[]> {
+export async function searchImages(
+  query: string,
+): Promise<(AstroImage & { apiData?: any })[]> {
   const images = await getAllStoredImages();
   const lowerQuery = query.toLowerCase();
   return images.filter(
     (img) =>
       img.objectName.toLowerCase().includes(lowerQuery) ||
-      img.title.toLowerCase().includes(lowerQuery)
+      img.title.toLowerCase().includes(lowerQuery),
   );
 }
 
@@ -45,7 +49,7 @@ export async function searchImages(query: string): Promise<(AstroImage & { apiDa
  * Get image by ID
  */
 export async function getImageById(
-  id: string
+  id: string,
 ): Promise<(AstroImage & { apiData?: any }) | null> {
   const images = await getAllStoredImages();
   return images.find((img) => img.id === id) || null;
