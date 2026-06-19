@@ -22,3 +22,9 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# markdown files
+IMAGE_STORAGE.md
+IMPLEMENTATION_GUIDE.md
+QUICK_START.md
+ARCHITECTURE.md

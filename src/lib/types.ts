@@ -1,8 +1,13 @@
 export interface AstroImage {
   id: string;
-  title: string;
-  objectName: string;
-  imagePath: string;
+  title: string; // Common name (e.g., "The Pillars of Creation")
+  objectName: string; // Scientific name (e.g., "M16")
+  collection?: "messier" | "ngc" | "ic" | "other"; // Catalog
+  imagePath: string; // Path to the edited image
+  uploadedAt: string; // ISO timestamp
+  width?: number;
+  height?: number;
+  fileSize?: number; // Bytes
 }
 
 export interface CelestialObject {
