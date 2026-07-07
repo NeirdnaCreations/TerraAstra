@@ -33,3 +33,4 @@ UPLOAD_PASSWORD_SETUP.md
 
 # uploaded images and index - these are generated at runtime
 public/images/
+public/images/index.json

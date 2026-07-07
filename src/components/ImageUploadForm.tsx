@@ -9,6 +9,13 @@ const COLLECTION_OPTIONS = [
   { value: "messier", label: "Messier" },
   { value: "ngc", label: "NGC (New General Catalogue)" },
   { value: "ic", label: "IC (Index Catalogue)" },
+  { value: "barnard", label: "Barnard (Barnard Catalog)" },
+  { value: "caldwell", label: "Caldwell (Caldwell Catalog)" },
+  { value: "lbn", label: "LBN (Lynd's Bright Nebulae)" },
+  { value: "ldn", label: "LDN (Lynd's Dark Nebulae)" },
+  { value: "rcw", label: "RCW (Rodgers, Campbell, Whiteoak)" },
+  { value: "sh2", label: "SH2 (Sharpless)" },
+  { value: "vdb", label: "VdB (Van den Bergh)" },
   { value: "other", label: "Other" },
 ] as const;
 

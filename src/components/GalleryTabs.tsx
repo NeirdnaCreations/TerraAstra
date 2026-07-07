@@ -3,7 +3,18 @@ import type { AstroImage } from "../lib/types";
 import ImageGallery from "./ImageGallery";
 import "./GalleryTabs.css";
 
-type Collection = "messier" | "ngc" | "ic" | "other";
+type Collection =
+  | "messier"
+  | "ngc"
+  | "ic"
+  | "barnard"
+  | "caldwell"
+  | "lbn"
+  | "ldn"
+  | "rcw"
+  | "sh2"
+  | "vdb"
+  | "other";
 
 interface TabConfig {
   id: Collection;
@@ -15,6 +26,13 @@ const TABS: TabConfig[] = [
   { id: "messier", label: "Messier", icon: "🌟" },
   { id: "ngc", label: "NGC", icon: "⭐" },
   { id: "ic", label: "IC", icon: "✨" },
+  { id: "barnard", label: "Barnard", icon: "☁️" },
+  { id: "caldwell", label: "Caldwell", icon: "🌌" },
+  { id: "lbn", label: "LBN", icon: "💫" },
+  { id: "ldn", label: "LDN", icon: "🌑" },
+  { id: "rcw", label: "RCW", icon: "🔴" },
+  { id: "sh2", label: "SH2", icon: "🟠" },
+  { id: "vdb", label: "VdB", icon: "🟡" },
   { id: "other", label: "Other", icon: "🔭" },
 ];
 
@@ -85,11 +103,24 @@ export default function GalleryTabs() {
     return images.filter((img) => img.collections.includes(collection)).length;
   };
 
+  // Get only collections that have at least one image
+  const visibleTabs = TABS.filter((tab) => getCollectionCount(tab.id) > 0);
+
+  // If active tab is not visible anymore, switch to the first visible tab
+  useEffect(() => {
+    if (
+      visibleTabs.length > 0 &&
+      !visibleTabs.find((tab) => tab.id === activeTab)
+    ) {
+      setActiveTab(visibleTabs[0].id);
+    }
+  }, [visibleTabs, activeTab]);
+
   return (
     <div className="gallery-tabs-container">
       {/* Tab Navigation */}
       <div className="gallery-tabs-nav">
-        {TABS.map((tab) => (
+        {visibleTabs.map((tab) => (
           <button
             key={tab.id}
             className={`gallery-tab ${activeTab === tab.id ? "active" : ""}`}

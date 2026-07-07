@@ -9,7 +9,19 @@ export type { AstroImage };
 export interface ImageUploadData {
   title: string; // Common name
   objectName: string; // Scientific name (M31, NGC224, etc.)
-  collections: ("messier" | "ngc" | "ic" | "other")[]; // Multiple catalogs
+  collections: (
+    | "messier"
+    | "ngc"
+    | "ic"
+    | "barnard"
+    | "caldwell"
+    | "lbn"
+    | "ldn"
+    | "rcw"
+    | "sh2"
+    | "vdb"
+    | "other"
+  )[]; // Multiple catalogs
   imageFile: File; // The edited image (WebP, PNG, JPEG)
 }
 

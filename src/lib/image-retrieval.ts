@@ -24,7 +24,18 @@ export async function getAllStoredImages(): Promise<
  * Get images by collection
  */
 export async function getImagesByCollection(
-  collection: "messier" | "ngc" | "ic" | "other",
+  collection:
+    | "messier"
+    | "ngc"
+    | "ic"
+    | "barnard"
+    | "caldwell"
+    | "lbn"
+    | "ldn"
+    | "rcw"
+    | "sh2"
+    | "vdb"
+    | "other",
 ): Promise<(AstroImage & { apiData?: any })[]> {
   const images = await getAllStoredImages();
   return images.filter((img) => img.collections.includes(collection));

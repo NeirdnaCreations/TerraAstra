@@ -43,7 +43,19 @@ export const POST: APIRoute = async ({ request }) => {
     }
 
     // Parse collections array
-    let collections: ("messier" | "ngc" | "ic" | "other")[] = [];
+    let collections: (
+      | "messier"
+      | "ngc"
+      | "ic"
+      | "barnard"
+      | "caldwell"
+      | "lbn"
+      | "ldn"
+      | "rcw"
+      | "sh2"
+      | "vdb"
+      | "other"
+    )[] = [];
     try {
       collections = JSON.parse(collectionsStr);
       if (!Array.isArray(collections) || collections.length === 0) {
