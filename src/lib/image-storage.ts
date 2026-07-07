@@ -7,8 +7,8 @@ export type { AstroImage };
  * Image upload form data (user input)
  */
 export interface ImageUploadData {
-  title: string; // Common name
-  objectName: string; // Scientific name (M31, NGC224, etc.)
+  title: string;
+  objectName: string;
   collections: (
     | "messier"
     | "ngc"
@@ -21,8 +21,8 @@ export interface ImageUploadData {
     | "sh2"
     | "vdb"
     | "other"
-  )[]; // Multiple catalogs
-  imageFile: File; // The edited image (WebP, PNG, JPEG)
+  )[];
+  imageFile: File;
 }
 
 /**
@@ -160,7 +160,7 @@ export function validateImageUpload(data: Partial<ImageUploadData>): {
       errors.push(`Invalid image format. Accepted: ${validMimes.join(", ")}`);
     }
 
-    const maxSize = 50 * 1024 * 1024; // 50MB
+    const maxSize = 50 * 1024 * 1024;
     if (data.imageFile.size > maxSize) {
       errors.push(`Image too large. Maximum size: ${maxSize / 1024 / 1024}MB`);
     }

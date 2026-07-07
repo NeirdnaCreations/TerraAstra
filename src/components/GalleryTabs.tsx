@@ -61,7 +61,7 @@ function normalizeImage(img: any): AstroImage {
 
 export default function GalleryTabs() {
   const [activeTab, setActiveTab] = useState<Collection>("messier");
-  const [images, setImages] = useState<AstroImage[]>([]);
+  const [images, setImages] = useState<(AstroImage & { apiData?: any })[]>([]);
   const [loading, setLoading] = useState(true);
 
   // Load images on mount
