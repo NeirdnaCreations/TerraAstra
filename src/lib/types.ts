@@ -24,7 +24,8 @@ export interface AstroImage {
 
 export interface CelestialObject {
   id: string;
-  name: string;
+  oid: string; // Simbad OID - unique identifier
+  name: string; // Main identifier
   type: {
     id: string;
     name: string;
@@ -36,15 +37,18 @@ export interface CelestialObject {
     name: string;
     catalogId: string | null;
   }[];
+  otherNames: string[]; // Other identifiers from SIMBAD
   position: {
     equatorial: {
       rightAscension: {
         hours: string;
         string: string;
+        decimal?: number; // Raw RA in decimal degrees
       };
       declination: {
         degrees: string;
         string: string;
+        decimal?: number; // Raw DEC in decimal degrees
       };
     };
     constellation: {
@@ -52,6 +56,22 @@ export interface CelestialObject {
       short: string;
       name: string;
     };
+  };
+  physicalProperties?: {
+    parallax?: {
+      value: number | null;
+      unit: string; // mas (milliarcseconds)
+    };
+    radialVelocity?: {
+      value: number | null;
+      unit: string; // km/s
+    };
+    morphologyType?: string; // Galaxy morphology type
+  };
+  angularDimensions?: {
+    majorAxis?: number; // arcminutes
+    minorAxis?: number; // arcminutes
+    positionAngle?: number; // degrees
   };
 }
 

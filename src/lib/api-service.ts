@@ -1,6 +1,7 @@
 import type { CelestialObject } from "./types";
+import { fetchObjectInfoFromSimbadTAP } from "./simbad-tap-service";
+import { getCachedObject, cacheObject } from "./cache-service";
 
-const ASTRONOMY_API = "https://api.astronomyapi.com/api/v2";
 const CATALOG_URL = "/data/object-catalog.json";
 
 function getAuthHeader(): string {
@@ -63,7 +64,7 @@ async function fetchFromSIMBAD(
   objectName: string,
 ): Promise<CelestialObject | null> {
   try {
-    console.log("Attempting SIMBAD lookup for:", objectName);
+    console.log("Attempting SIMBAD REST lookup for:", objectName);
 
     // Use SIMBAD REST endpoint
     const url = `https://simbad.cds.unistra.fr/simbad/sim-id?Ident=${encodeURIComponent(objectName)}&output=json&all=on`;
@@ -88,38 +89,7 @@ async function fetchFromSIMBAD(
     try {
       data = JSON.parse(text);
     } catch {
-      console.warn("SIMBAD response is not JSON, trying text parsing");
-
-      // Extract using regex from HTML/text response
-      const nameMatch = text.match(/main_id[^>]*?[>:]\s*([^<\n]+)/i);
-      const typeMatch = text.match(/otype_txt[^>]*?[>:]\s*([^<\n]+)/i);
-      const raMatch = text.match(/ra[^>]*?[>:]\s*([^<\n]+)/i);
-      const decMatch = text.match(/dec[^>]*?[>:]\s*([^<\n]+)/i);
-
-      if (nameMatch && raMatch && decMatch) {
-        const objectData: CelestialObject = {
-          id: nameMatch[1].trim(),
-          name: nameMatch[1].trim(),
-          type: {
-            id: typeMatch ? typeMatch[1].trim() : "unknown",
-            name: typeMatch ? typeMatch[1].trim() : "Unknown Type",
-          },
-          subType: {
-            id: typeMatch ? typeMatch[1].trim() : "unknown",
-          },
-          crossIdentification: [{ name: objectName, catalogId: null }],
-          position: {
-            equatorial: {
-              rightAscension: { hours: "", string: raMatch[1].trim() },
-              declination: { degrees: "", string: decMatch[1].trim() },
-            },
-            constellation: { id: "unknown", short: "UNK", name: "Unknown" },
-          },
-        };
-        console.log("Successfully parsed SIMBAD text response:", objectName);
-        return objectData;
-      }
-
+      console.warn("SIMBAD REST response is not JSON - likely HTML error page");
       return null;
     }
 
@@ -134,6 +104,7 @@ async function fetchFromSIMBAD(
 
     const objectData: CelestialObject = {
       id: result.main_id,
+      oid: result.main_id,
       name: result.main_id,
       type: {
         id: result.otype || "unknown",
@@ -145,6 +116,7 @@ async function fetchFromSIMBAD(
       crossIdentification: result.id
         ? result.id.map((id: any) => ({ name: id, catalogId: null }))
         : [],
+      otherNames: result.id ? result.id : [],
       position: {
         equatorial: {
           rightAscension: {
@@ -166,10 +138,10 @@ async function fetchFromSIMBAD(
       },
     };
 
-    console.log("Successfully fetched from SIMBAD:", objectName);
+    console.log("Successfully fetched from SIMBAD REST:", objectName);
     return objectData;
   } catch (error) {
-    console.error(`Failed to fetch from SIMBAD for "${objectName}":`, error);
+    console.error(`Failed to fetch from SIMBAD REST for "${objectName}":`, error);
     return null;
   }
 }
@@ -177,10 +149,12 @@ async function fetchFromSIMBAD(
 function createMinimalObject(objectName: string): CelestialObject {
   return {
     id: objectName,
+    oid: objectName,
     name: objectName,
     type: { id: "unknown", name: "Unknown Type" },
     subType: { id: "unknown" },
     crossIdentification: [{ name: objectName, catalogId: null }],
+    otherNames: [],
     position: {
       equatorial: {
         rightAscension: { hours: "", string: "Unknown" },
@@ -195,48 +169,39 @@ export async function fetchObjectInfo(
   objectName: string,
 ): Promise<CelestialObject | null> {
   try {
-    console.log("Fetching from Astronomy API:", objectName);
-    const authHeader = getAuthHeader();
+    console.log("Fetching object info:", objectName);
 
-    const params = new URLSearchParams({
-      term: objectName,
-      match_type: "fuzzy",
-    });
+    // 🚀 PRIMARY: Check cache first
+    console.log("Checking cache...");
+    let cached = await getCachedObject(objectName);
+    if (cached) {
+      return cached;
+    }
 
-    const url = `${ASTRONOMY_API}/search?${params.toString()}`;
-    console.log("Request URL:", url);
-
-    const response = await fetch(url, {
-      method: "GET",
-      headers: {
-        Authorization: authHeader,
-        "User-Agent": "TerraAstra/1.0",
-      },
-    });
-
-    console.log("Response status:", response.status);
-    const data = await response.json();
-
-    if (!response.ok) {
-      console.error(`Astronomy API error: ${response.status}`);
-    } else if (data.data && data.data.length > 0) {
-      console.log("Successfully fetched from Astronomy API:", objectName);
-      return data.data[0];
-    } else {
-      console.warn(`Object "${objectName}" not found in Astronomy API`);
+    // Primary source: Simbad TAP service
+    console.log("Attempting Simbad TAP lookup...");
+    let result = await fetchObjectInfoFromSimbadTAP(objectName);
+    if (result) {
+      // 🚀 Cache the result
+      await cacheObject(objectName, result);
+      return result;
     }
 
     // Fallback 1: Check local catalog
     console.log("Attempting local catalog lookup...");
-    let result = await fetchFromCatalog(objectName);
+    result = await fetchFromCatalog(objectName);
     if (result) {
+      // 🚀 Cache the result
+      await cacheObject(objectName, result);
       return result;
     }
 
-    // Fallback 2: Check SIMBAD
-    console.log("Attempting SIMBAD lookup...");
+    // Fallback 2: Try SIMBAD REST API (legacy)
+    console.log("Attempting SIMBAD REST lookup...");
     result = await fetchFromSIMBAD(objectName);
     if (result) {
+      // 🚀 Cache the result
+      await cacheObject(objectName, result);
       return result;
     }
 
@@ -267,37 +232,16 @@ export async function searchCelestialObjects(
   query: string,
 ): Promise<CelestialObject[]> {
   try {
-    console.log("Searching Astronomy API:", query);
-    const authHeader = getAuthHeader();
+    console.log("Searching for celestial objects:", query);
 
-    const params = new URLSearchParams({
-      term: query,
-      match_type: "fuzzy",
-    });
-
-    const response = await fetch(
-      `${ASTRONOMY_API}/search?${params.toString()}`,
-      {
-        method: "GET",
-        headers: {
-          Authorization: authHeader,
-          "User-Agent": "TerraAstra/1.0",
-        },
-      },
-    );
-
-    if (!response.ok) {
-      console.error(`Astronomy API error: ${response.status}`);
-      return [];
+    // For now, attempt to fetch single object
+    // In the future, this could be expanded to query multiple objects
+    const result = await fetchObjectInfo(query);
+    if (result) {
+      return [result];
     }
 
-    const data = await response.json();
-
-    if (!data.data) {
-      return [];
-    }
-
-    return data.data;
+    return [];
   } catch (error) {
     console.error("Failed to search objects:", error);
     return [];
@@ -348,7 +292,7 @@ export async function fetchMoonPhase(
     console.log("Fetching moon phase data:", { latitude, longitude, date });
     const authHeader = getAuthHeader();
 
-    const response = await fetch(`${ASTRONOMY_API}/studio/moon-phase`, {
+    const response = await fetch("https://api.astronomyapi.com/api/v2/studio/moon-phase", {
       method: "POST",
       headers: {
         Authorization: authHeader,

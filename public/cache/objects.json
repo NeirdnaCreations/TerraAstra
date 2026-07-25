@@ -1,0 +1,265 @@
+{
+  "version": "1.0",
+  "lastUpdated": 1784985307304,
+  "objects": {
+    "M31": {
+      "objectName": "M31",
+      "data": {
+        "id": "M  31",
+        "oid": 1575544,
+        "name": "M  31",
+        "type": {
+          "id": "AGN",
+          "name": "AGN"
+        },
+        "subType": {
+          "id": "AGN"
+        },
+        "crossIdentification": [
+          {
+            "name": "M  31",
+            "catalogId": null
+          }
+        ],
+        "otherNames": [],
+        "position": {
+          "equatorial": {
+            "rightAscension": {
+              "hours": "",
+              "string": "00:42:44.33",
+              "decimal": 10.684708333333333
+            },
+            "declination": {
+              "degrees": "",
+              "string": "+41:16:7.50",
+              "decimal": 41.268750000000004
+            }
+          },
+          "constellation": {
+            "id": "unknown",
+            "short": "UNK",
+            "name": "Unknown"
+          }
+        },
+        "physicalProperties": {
+          "parallax": {
+            "value": null,
+            "unit": "mas"
+          },
+          "radialVelocity": {
+            "value": -300,
+            "unit": "km/s"
+          },
+          "morphologyType": "SA(s)b"
+        },
+        "angularDimensions": {
+          "majorAxis": 199.53,
+          "minorAxis": 70.79,
+          "positionAngle": 35
+        }
+      },
+      "createdAt": 1784985307182,
+      "expiresAt": 1790169307182
+    },
+    "IC443": {
+      "objectName": "IC443",
+      "data": {
+        "id": "IC  443",
+        "oid": 870083,
+        "name": "IC  443",
+        "type": {
+          "id": "SNR",
+          "name": "SNR"
+        },
+        "subType": {
+          "id": "SNR"
+        },
+        "crossIdentification": [
+          {
+            "name": "IC  443",
+            "catalogId": null
+          }
+        ],
+        "otherNames": [],
+        "position": {
+          "equatorial": {
+            "rightAscension": {
+              "hours": "",
+              "string": "06:16:60.00",
+              "decimal": 94.25
+            },
+            "declination": {
+              "degrees": "",
+              "string": "+22:34:12.00",
+              "decimal": 22.5699996948
+            }
+          },
+          "constellation": {
+            "id": "unknown",
+            "short": "UNK",
+            "name": "Unknown"
+          }
+        },
+        "angularDimensions": {
+          "majorAxis": 45,
+          "minorAxis": 25,
+          "positionAngle": -1
+        }
+      },
+      "createdAt": 1784985307304,
+      "expiresAt": 1790169307304
+    }
+  },
+  "m31": {
+    "objectName": "m31",
+    "data": {
+      "id": "M  31",
+      "oid": 1575544,
+      "name": "M  31",
+      "type": {
+        "id": "AGN",
+        "name": "AGN"
+      },
+      "subType": {
+        "id": "AGN"
+      },
+      "crossIdentification": [
+        {
+          "name": "M  31",
+          "catalogId": null
+        }
+      ],
+      "otherNames": [],
+      "position": {
+        "equatorial": {
+          "rightAscension": {
+            "hours": "",
+            "string": "00:42:44.33",
+            "decimal": 10.684708333333333
+          },
+          "declination": {
+            "degrees": "",
+            "string": "+41:16:7.50",
+            "decimal": 41.268750000000004
+          }
+        },
+        "constellation": {
+          "id": "unknown",
+          "short": "UNK",
+          "name": "Unknown"
+        }
+      },
+      "physicalProperties": {
+        "parallax": {
+          "value": null,
+          "unit": "mas"
+        },
+        "radialVelocity": {
+          "value": -300,
+          "unit": "km/s"
+        },
+        "morphologyType": "SA(s)b"
+      },
+      "angularDimensions": {
+        "majorAxis": 199.53,
+        "minorAxis": 70.79,
+        "positionAngle": 35
+      }
+    },
+    "timestamp": 1784987266790
+  },
+  "barnard 33": {
+    "objectName": "barnard 33",
+    "data": {
+      "id": "NAME Horsehead Nebula",
+      "oid": 828287,
+      "name": "NAME Horsehead Nebula",
+      "type": {
+        "id": "DNe",
+        "name": "DNe"
+      },
+      "subType": {
+        "id": "DNe"
+      },
+      "crossIdentification": [
+        {
+          "name": "NAME Horsehead Nebula",
+          "catalogId": null
+        }
+      ],
+      "otherNames": [],
+      "position": {
+        "equatorial": {
+          "rightAscension": {
+            "hours": "",
+            "string": "05:40:59.00",
+            "decimal": 85.24583333333334
+          },
+          "declination": {
+            "degrees": "",
+            "string": "-02:27:30.00",
+            "decimal": -2.4583333333333335
+          }
+        },
+        "constellation": {
+          "id": "unknown",
+          "short": "UNK",
+          "name": "Unknown"
+        }
+      },
+      "angularDimensions": {
+        "majorAxis": 6,
+        "minorAxis": 4,
+        "positionAngle": 90
+      }
+    },
+    "timestamp": 1784988209351
+  },
+  "ic443": {
+    "objectName": "ic443",
+    "data": {
+      "id": "IC  443",
+      "oid": 870083,
+      "name": "IC  443",
+      "type": {
+        "id": "SNR",
+        "name": "SNR"
+      },
+      "subType": {
+        "id": "SNR"
+      },
+      "crossIdentification": [
+        {
+          "name": "IC  443",
+          "catalogId": null
+        }
+      ],
+      "otherNames": [],
+      "position": {
+        "equatorial": {
+          "rightAscension": {
+            "hours": "",
+            "string": "06:16:60.00",
+            "decimal": 94.25
+          },
+          "declination": {
+            "degrees": "",
+            "string": "+22:34:12.00",
+            "decimal": 22.5699996948
+          }
+        },
+        "constellation": {
+          "id": "unknown",
+          "short": "UNK",
+          "name": "Unknown"
+        }
+      },
+      "angularDimensions": {
+        "majorAxis": 45,
+        "minorAxis": 25,
+        "positionAngle": -1
+      }
+    },
+    "timestamp": 1784988214738
+  }
+}
