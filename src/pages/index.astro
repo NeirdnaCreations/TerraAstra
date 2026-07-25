@@ -3,10 +3,55 @@ import ObjectSearch from "../components/ObjectSearch";
 import MoonPhaseWidget from "../components/MoonPhaseWidget";
 import UploadContainer from "../components/UploadContainer";
 import GalleryTabs from "../components/GalleryTabs";
+import StarParticles from "../components/StarParticles";
+import GalaxyBackground from "../components/GalaxyBackground";
 ---
 
-<!doctype html>
-<html lang="en">
+<style>
+    html {
+        margin: 0;
+        padding: 0;
+        background: #020617;
+        scrollbar-gutter: stable;
+    }
+
+    html::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    html::-webkit-scrollbar-track {
+        background: #020617;
+    }
+
+    html::-webkit-scrollbar-thumb {
+        background: rgba(100, 116, 139, 0.5);
+        border-radius: 4px;
+    }
+
+    body {
+        margin: 0;
+        padding: 0;
+        background: #020617;
+    }
+
+    .gallery-section {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        margin: 0;
+        padding: 1.5rem 1rem 0 1rem;
+        overflow: hidden;
+        box-sizing: border-box;
+        background: rgba(30, 41, 59, 0.1);
+        min-height: 0;
+        height: 100%;
+        position: relative;
+        z-index: 1;
+    }
+</style>
+
+<html lang="en" style={{ margin: 0, padding: 0 }}>
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width" />
@@ -29,14 +74,16 @@ import GalleryTabs from "../components/GalleryTabs";
                     position: "sticky",
                     top: 0,
                     zIndex: 10,
-                    backgroundColor: "rgba(15, 23, 42, 0.98)",
+                    background: "rgba(30, 41, 59, 0.9)",
                     backdropFilter: "blur(4px)",
                     width: "100%",
                     margin: 0,
                     padding: 0,
                     flexShrink: 0,
+                    overflow: "hidden",
                 }}
             >
+                <StarParticles client:load />
                 <div
                     style={{
                         maxWidth: "100%",
@@ -45,6 +92,8 @@ import GalleryTabs from "../components/GalleryTabs";
                         display: "flex",
                         justifyContent: "space-between",
                         alignItems: "center",
+                        position: "relative",
+                        zIndex: 1,
                     }}
                 >
                     <h1
@@ -70,52 +119,15 @@ import GalleryTabs from "../components/GalleryTabs";
                     margin: 0,
                     padding: 0,
                     overflow: "hidden",
+                    position: "relative",
                 }}
             >
-                {/* Section: Tools */}
-                <section
-                    style={{
-                        flexShrink: 0,
-                        padding: "2rem 1rem",
-                        borderBottom: "1px solid rgba(51, 65, 85, 0.3)",
-                        margin: 0,
-                        width: "100%",
-                        boxSizing: "border-box",
-                    }}
-                >
-                    <div style={{ maxWidth: "64rem", margin: "0 auto" }}>
-                        <h2 class="text-3xl font-bold">Astronomical Tools</h2>
-                        <div
-                            style={{
-                                marginTop: "2rem",
-                                display: "flex",
-                                flexDirection: "column",
-                                gap: "2rem",
-                            }}
-                        >
-                            <ObjectSearch client:load />
-                            <MoonPhaseWidget client:load />
-                        </div>
-                    </div>
-                </section>
-
+                <GalaxyBackground client:load />
                 {/* Section: Gallery */}
-                <section
-                    style={{
-                        flex: 1,
-                        display: "flex",
-                        flexDirection: "column",
-                        width: "100%",
-                        margin: 0,
-                        padding: "1.5rem 1rem",
-                        overflow: "hidden",
-                        boxSizing: "border-box",
-                        background: "rgba(30, 41, 59, 0.3)",
-                    }}
-                >
+                <section class="gallery-section">
                     <h2
-                        class="text-3xl font-bold"
-                        style={{ margin: 0, flexShrink: 0 }}
+                        class="text-white text-3xl font-bold"
+                        style={{ margin: 0, flexShrink: 0, color: "#ffffff" }}
                     >
                         Image Gallery
                     </h2>

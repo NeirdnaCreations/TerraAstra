@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import type { AstroImage } from "../lib/types";
+import { getTypeDescription } from "../lib/type-descriptions";
 import "./ImageModal.css";
 
 interface ImageModalProps {
@@ -7,9 +8,61 @@ interface ImageModalProps {
   onClose: () => void;
 }
 
+/**
+ * Truncate "NAME " prefix from object names
+ */
+function truncateName(name: string): string {
+  return name.replace(/^NAME\s+/i, "");
+}
+
+/**
+ * Parse SIMBAD morphology type and return human-readable description
+ */
+function getMorphologyDescription(morphType: string): string {
+  if (!morphType) return "";
+
+  const type = morphType.trim().toUpperCase();
+  const parts: string[] = [];
+
+  // Handle multiple types separated by /
+  if (type.includes("/")) {
+    return type
+      .split("/")
+      .map((t) => getMorphologyDescription(t))
+      .join(" or ");
+  }
+
+  // Check for peculiarities
+  if (type.includes("C")) parts.push("Compact");
+  if (type.includes("D")) parts.push("Dwarf");
+  if (type.includes("R")) parts.push("Ringed");
+  if (type.includes("S") && !type.includes("SB")) parts.push("Open spiral");
+  if (type.includes("P")) parts.push("Peculiar");
+
+  // Main morphology
+  if (type.startsWith("E")) {
+    const num = type.match(/E(\d)/)?.[1];
+    const desc = num ? `Elliptical (E${num})` : "Elliptical";
+    parts.push(desc);
+  } else if (type.startsWith("SB")) {
+    const sub = type.replace(/SB\:?/, "").trim();
+    const subtype = sub ? ` ${sub}` : "";
+    parts.push(`Barred Spiral${subtype}`);
+  } else if (type.startsWith("S")) {
+    const sub = type.replace(/S\:?/, "").trim();
+    const subtype = sub ? ` ${sub}` : "";
+    parts.push(`Spiral${subtype}`);
+  } else if (type.startsWith("I")) {
+    parts.push("Irregular");
+  }
+
+  return parts.join(", ");
+}
+
 export default function ImageModal({ image, onClose }: ImageModalProps) {
   const [apiData, setApiData] = useState(image.apiData);
   const [loadingApi, setLoadingApi] = useState(!image.apiData);
+  const [typeDescription, setTypeDescription] = useState<string | null>(null);
 
   // Fetch API data using the first catalog designation from objectName
   useEffect(() => {
@@ -36,6 +89,15 @@ export default function ImageModal({ image, onClose }: ImageModalProps) {
         });
     }
   }, [image.objectName, image.apiData]);
+
+  // Fetch type description when apiData loads
+  useEffect(() => {
+    if (apiData?.type?.id) {
+      getTypeDescription(apiData.type.id).then((desc) => {
+        setTypeDescription(desc);
+      });
+    }
+  }, [apiData?.type?.id]);
 
   // Close modal on ESC key
   useEffect(() => {
@@ -94,13 +156,13 @@ export default function ImageModal({ image, onClose }: ImageModalProps) {
   // Get first name from API data
   const getFirstName = () => {
     if (apiData?.name) {
-      return apiData.name;
+      return truncateName(apiData.name);
     }
     if (
       apiData?.crossIdentification &&
       apiData.crossIdentification.length > 0
     ) {
-      return apiData.crossIdentification[0].name;
+      return truncateName(apiData.crossIdentification[0].name);
     }
     return image.title;
   };
@@ -147,26 +209,20 @@ export default function ImageModal({ image, onClose }: ImageModalProps) {
                   </div>
                 )}
 
-                {/* Object Type */}
-                {apiData.type && (
-                  <div className="info-group">
-                    <h3 className="info-label">Type</h3>
-                    <p className="info-value">{apiData.type.name}</p>
-                  </div>
-                )}
-
-                {/* Constellation */}
-                {apiData.position?.constellation && (
-                  <div className="info-group">
-                    <h3 className="info-label">Constellation</h3>
-                    <p className="info-value">
-                      {apiData.position.constellation.name}{" "}
-                      <span className="constellation-abbr">
-                        ({apiData.position.constellation.short})
-                      </span>
-                    </p>
-                  </div>
-                )}
+                {/* Radial Velocity */}
+                {apiData.physicalProperties?.radialVelocity?.value !== null &&
+                  apiData.physicalProperties?.radialVelocity?.value !==
+                    undefined && (
+                    <div className="info-group">
+                      <h3 className="info-label">Radial Velocity</h3>
+                      <p className="info-value">
+                        {apiData.physicalProperties.radialVelocity.value.toFixed(
+                          2
+                        )}{" "}
+                        {apiData.physicalProperties.radialVelocity.unit}
+                      </p>
+                    </div>
+                  )}
 
                 {/* Right Ascension */}
                 {apiData.position?.equatorial?.rightAscension && (
@@ -185,6 +241,70 @@ export default function ImageModal({ image, onClose }: ImageModalProps) {
                     <p className="info-value">
                       {apiData.position.equatorial.declination.string}
                     </p>
+                  </div>
+                )}
+
+                {/* Parallax */}
+                {apiData.physicalProperties?.parallax?.value !== null &&
+                  apiData.physicalProperties?.parallax?.value !== undefined && (
+                    <div className="info-group">
+                      <h3 className="info-label">Parallax</h3>
+                      <p className="info-value">
+                        {apiData.physicalProperties.parallax.value.toFixed(2)}{" "}
+                        {apiData.physicalProperties.parallax.unit}
+                      </p>
+                    </div>
+                  )}
+
+                {/* Object Type */}
+                {apiData.type && (
+                  <div className="info-group">
+                    <h3 className="info-label">Type</h3>
+                    <p className="info-value">{apiData.type.name}</p>
+                    {typeDescription && (
+                      <p className="morphology-description">{typeDescription}</p>
+                    )}
+                  </div>
+                )}
+
+                {/* Morphology Type */}
+                {apiData.physicalProperties?.morphologyType && (
+                  <div className="info-group">
+                    <h3 className="info-label">Morphology Type</h3>
+                    <p className="info-value">
+                      {apiData.physicalProperties.morphologyType}
+                    </p>
+                    <p className="morphology-description">
+                      {getMorphologyDescription(
+                        apiData.physicalProperties.morphologyType
+                      )}
+                    </p>
+                  </div>
+                )}
+
+                {/* Angular Dimensions */}
+                {(apiData.angularDimensions?.majorAxis ||
+                  apiData.angularDimensions?.minorAxis) && (
+                  <div className="info-group">
+                    <h3 className="info-label">Angular Dimensions</h3>
+                    <div className="dimension-values">
+                      {apiData.angularDimensions?.majorAxis && (
+                        <p>
+                          Major axis: {apiData.angularDimensions.majorAxis.toFixed(2)}"
+                        </p>
+                      )}
+                      {apiData.angularDimensions?.minorAxis && (
+                        <p>
+                          Minor axis: {apiData.angularDimensions.minorAxis.toFixed(2)}"
+                        </p>
+                      )}
+                      {apiData.angularDimensions?.positionAngle && (
+                        <p>
+                          Position angle:{" "}
+                          {apiData.angularDimensions.positionAngle.toFixed(2)}°
+                        </p>
+                      )}
+                    </div>
                   </div>
                 )}
 
