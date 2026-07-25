@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import type { AstroImage } from "../lib/types";
 import { getTypeDescription } from "../lib/type-descriptions";
 import "./ImageModal.css";
@@ -63,6 +64,7 @@ export default function ImageModal({ image, onClose }: ImageModalProps) {
   const [apiData, setApiData] = useState(image.apiData);
   const [loadingApi, setLoadingApi] = useState(!image.apiData);
   const [typeDescription, setTypeDescription] = useState<string | null>(null);
+  const [isMounted, setIsMounted] = useState(false);
 
   // Fetch API data using the first catalog designation from objectName
   useEffect(() => {
@@ -119,6 +121,11 @@ export default function ImageModal({ image, onClose }: ImageModalProps) {
     };
   }, []);
 
+  // Set mounted state for portal rendering
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
   // Close modal when clicking on backdrop
   const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.target === e.currentTarget) {
@@ -167,7 +174,7 @@ export default function ImageModal({ image, onClose }: ImageModalProps) {
     return image.title;
   };
 
-  return (
+  return isMounted ? createPortal(
     <div className="image-modal-backdrop" onClick={handleBackdropClick}>
       <div className="image-modal-content">
         <button
@@ -367,6 +374,7 @@ export default function ImageModal({ image, onClose }: ImageModalProps) {
           </div>
         </div>
       </div>
-    </div>
-  );
+    </div>,
+    document.body
+  ) : null;
 }

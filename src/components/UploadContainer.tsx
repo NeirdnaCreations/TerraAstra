@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import UploadModal from "./UploadModal";
 import PasswordProtect from "./PasswordProtect";
 import ImageUploadForm from "./ImageUploadForm";
@@ -15,6 +16,11 @@ export default function UploadContainer() {
     message: string;
     type: ToastType;
   } | null>(null);
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const handleClose = () => {
     setIsModalOpen(false);
@@ -53,14 +59,18 @@ export default function UploadContainer() {
         <span>Upload Image</span>
       </button>
 
-      {/* Upload Modal */}
-      <UploadModal isOpen={isModalOpen} onClose={handleClose}>
-        {isUnlocked ? (
-          <ImageUploadForm onUploadComplete={handleUploadComplete} />
-        ) : (
-          <PasswordProtect onUnlock={handleUnlock} />
+      {/* Upload Modal - Rendered via portal to body to avoid clipping */}
+      {isMounted &&
+        createPortal(
+          <UploadModal isOpen={isModalOpen} onClose={handleClose}>
+            {isUnlocked ? (
+              <ImageUploadForm onUploadComplete={handleUploadComplete} />
+            ) : (
+              <PasswordProtect onUnlock={handleUnlock} />
+            )}
+          </UploadModal>,
+          document.body
         )}
-      </UploadModal>
 
       {/* Toast Notification */}
       {toast && (
