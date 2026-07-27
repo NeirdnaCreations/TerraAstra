@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 
 import react from "@astrojs/react";
 
@@ -16,4 +16,17 @@ export default defineConfig({
   server: {
     host: true,
   },
+
+  fonts: [{
+    provider: fontProviders.local(),
+    name: "Nasalization",
+    cssVariable: "--font-nasalization",
+    options: {
+      variants: [{
+        src: ['./src/assets/fonts/nasalization-rg.woff2'],
+        weight: 'normal',
+        style: 'normal'
+      }]
+    }
+  }]
 });

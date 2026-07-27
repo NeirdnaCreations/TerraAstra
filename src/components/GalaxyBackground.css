@@ -76,6 +76,7 @@
     -webkit-perspective: 600px;
     z-index: 2;
     pointer-events: none;
+    will-change: transform;
 }
 
 .galaxy-star-field .galaxy-layer {
@@ -96,16 +97,18 @@
     height: 4px;
     width: 4px;
     border-radius: 2px;
+    will-change: transform;
+    transform: translateZ(0);
 }
 
 .galaxy-star-field .galaxy-layer:nth-child(1) {
-    animation: galaxy-fly-by-1 5s linear infinite;
+    animation: galaxy-fly-by-1 10s linear infinite;
 }
 
 .galaxy-star-field .galaxy-layer:nth-child(2) {
-    animation: galaxy-fly-by-2 5s linear infinite;
+    animation: galaxy-fly-by-2 10s linear infinite;
 }
 
 .galaxy-star-field .galaxy-layer:nth-child(3) {
-    animation: galaxy-fly-by-3 5s linear infinite;
+    animation: galaxy-fly-by-3 10s linear infinite;
 }
