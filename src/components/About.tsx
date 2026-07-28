@@ -11,10 +11,23 @@ export default function About({ onBack }: AboutProps) {
       <button className="about-back-btn" onClick={onBack}>
         ← Back
       </button>
-      
+
       <div className="about-content">
         <h1 className="about-title">About TerraAstra</h1>
-        
+
+        <section className="about-section">
+          <h2>About me</h2>
+          <p>
+            Hi there, I'm Neirdna, the designer and owner of this website. As far as I can remember, the stars and the cosmos have always been a fascinating subject for me.
+          </p>
+          <p>
+            There's something quite mesmerizing about stargazing in the deep night, when there is no sound and almost no light apart from the stars and the moon occasionally. After taking a few pictures with my telescope recently, I had the idea to store them somewhere and categorize them, which led me to the creation of this website.
+          </p>
+          <p>
+            Please enjoy these images of the numerous objects that populate what we call so simply "space".
+          </p>
+        </section>
+
         <section className="about-section">
           <h2>Project Overview</h2>
           <p>
@@ -32,6 +45,20 @@ export default function About({ onBack }: AboutProps) {
             <li>Detailed astronomical information including positions, parallax, morphology, and physical properties</li>
             <li>Image upload and gallery management</li>
             <li>Beautiful, intuitive user interface with smooth animations</li>
+          </ul>
+        </section>
+
+        <section className="about-section">
+          <h2>Gear</h2>
+          <p>
+            All pictures displayed on this gallery were taken using the <strong>ZWO Seestar 50</strong>, a smart telescope featuring a 50mm aperture and 250mm focal length.
+          </p>
+          <p>
+            Post-processing is done using:
+          </p>
+          <ul className="features-list">
+            <li><strong>Siril</strong> — for denoising and stretching</li>
+            <li><strong>GraXpert</strong> — for editing and bringing out true colors</li>
           </ul>
         </section>
 
