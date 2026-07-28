@@ -132,6 +132,42 @@
     z-index: 1;
 }
 
+/* Gallery View Container */
+.gallery-view {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+}
+
+/* Back Button */
+.back-button {
+    align-self: flex-start;
+    padding: 0.75rem 1.25rem;
+    margin-bottom: 1rem;
+    background: rgba(51, 65, 85, 0.4);
+    border: 1px solid rgba(100, 116, 139, 0.4);
+    color: #e2e8f0;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.back-button:hover {
+    background: rgba(51, 65, 85, 0.6);
+    border-color: rgba(100, 116, 139, 0.6);
+    color: #f1f5f9;
+}
+
+.back-button:active {
+    transform: scale(0.98);
+}
+
 @keyframes fadeIn {
     from {
         opacity: 0;
@@ -154,6 +190,9 @@
     letter-spacing: 0.05em;
     animation: pulse 1.5s ease-in-out infinite;
     flex: 1;
+    width: 100%;
+    height: 100%;
+    background: transparent;
 }
 
 @keyframes pulse {
