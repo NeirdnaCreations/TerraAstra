@@ -1,0 +1,49 @@
+/* Main Content Wrapper */
+.main-content-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+    background: rgba(30, 41, 59, 0.1);
+}
+
+/* Gallery Section */
+.gallery-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0;
+    padding: 1.5rem 1rem 0 1rem;
+    overflow: hidden;
+    box-sizing: border-box;
+    background: rgba(30, 41, 59, 0.1);
+    min-height: 0;
+    height: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+/* Gallery Title */
+.gallery-title {
+    margin: 0;
+    flex-shrink: 0;
+    color: #ffffff;
+    font-family: var(--font-nasalization);
+    font-size: 1.875rem;
+    font-weight: bold;
+}
+
+/* Gallery Container */
+.gallery-container {
+    flex: 1;
+    overflow: hidden;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 2rem 0 0 0;
+    padding: 0;
+}
