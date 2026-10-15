@@ -25,12 +25,50 @@ export interface ImageUploadData {
   imageFile: File;
 }
 
+const COLLECTION_IDS = [
+  "messier",
+  "ngc",
+  "ic",
+  "barnard",
+  "caldwell",
+  "lbn",
+  "ldn",
+  "rcw",
+  "sh2",
+  "vdb",
+  "other",
+];
+
 /**
- * Generate a unique ID for the image
+ * Generate a unique ID for the image.
+ * Only [a-z0-9-] survives, so the ID is safe to use in a file path.
  */
 function generateImageId(objectName: string, timestamp: number): string {
-  const sanitized = objectName.toLowerCase().replace(/\s+/g, "-");
-  return `${sanitized}-${timestamp}`;
+  const slug =
+    objectName
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 80) || "image";
+  return `${slug}-${timestamp}`;
+}
+
+/**
+ * Detect the image type from its leading bytes (magic numbers).
+ * Returns null if the content is not a supported image format.
+ */
+export function detectImageType(bytes: Uint8Array): string | null {
+  const matches = (signature: number[], offset = 0) =>
+    signature.every((byte, i) => bytes[offset + i] === byte);
+
+  if (matches([0xff, 0xd8, 0xff])) return "image/jpeg";
+  if (matches([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) return "image/png";
+  if (matches([0x52, 0x49, 0x46, 0x46]) && matches([0x57, 0x45, 0x42, 0x50], 8))
+    return "image/webp";
+  if (matches([0x49, 0x49, 0x2a, 0x00]) || matches([0x4d, 0x4d, 0x00, 0x2a]))
+    return "image/tiff";
+
+  return null;
 }
 
 /**
@@ -150,6 +188,8 @@ export function validateImageUpload(data: Partial<ImageUploadData>): {
 
   if (!data.collections || data.collections.length === 0) {
     errors.push("At least one collection must be selected");
+  } else if (data.collections.some((c) => !COLLECTION_IDS.includes(c))) {
+    errors.push("Unknown collection selected");
   }
 
   if (!data.imageFile) {

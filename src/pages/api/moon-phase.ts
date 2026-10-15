@@ -4,11 +4,8 @@ import { fetchMoonPhase } from '../../lib/api-service';
 export const prerender = false;
 
 export const POST: APIRoute = async (context) => {
-  console.log('\n========== MOON PHASE API ROUTE ==========');
-
   try {
     const text = await context.request.text();
-    console.log('Raw body:', text);
 
     if (!text) {
       return new Response(
@@ -19,10 +16,6 @@ export const POST: APIRoute = async (context) => {
 
     const body = JSON.parse(text);
     const { latitude, longitude, date } = body;
-
-    console.log('Parsed body:', body);
-    console.log('Parameters:', { latitude, longitude, date });
-    console.log('====================================\n');
 
     if (latitude === undefined || longitude === undefined || !date) {
       return new Response(

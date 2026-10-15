@@ -5,6 +5,8 @@ import probeImageSize from "probe-image-size";
 import {
   storeUploadedImage,
   enrichImageMetadata,
+  validateImageUpload,
+  detectImageType,
 } from "../../lib/image-storage";
 import type { AstroImage } from "../../lib/types";
 
@@ -68,9 +70,32 @@ export const POST: APIRoute = async ({ request }) => {
       );
     }
 
+    const validation = validateImageUpload({
+      title,
+      objectName,
+      collections,
+      imageFile,
+    });
+    if (!validation.valid) {
+      return new Response(
+        JSON.stringify({ message: validation.errors.join(". ") }),
+        { status: 400, headers: { "Content-Type": "application/json" } },
+      );
+    }
+
     // Convert File to Buffer
     const arrayBuffer = await imageFile.arrayBuffer();
     const buffer = new Uint8Array(arrayBuffer);
+
+    // The declared MIME type comes from the client, so check the actual bytes
+    if (detectImageType(buffer) !== imageFile.type) {
+      return new Response(
+        JSON.stringify({
+          message: "File content does not match its declared image type",
+        }),
+        { status: 400, headers: { "Content-Type": "application/json" } },
+      );
+    }
 
     // Create image metadata
     const uploadData = {

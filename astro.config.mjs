@@ -19,11 +19,11 @@ export default defineConfig({
 
   fonts: [{
     provider: fontProviders.local(),
-    name: "Nasalization",
-    cssVariable: "--font-nasalization",
+    name: "Audiowide",
+    cssVariable: "--font-audiowide",
     options: {
       variants: [{
-        src: ['./src/assets/fonts/nasalization-rg.woff2'],
+        src: ['./src/assets/fonts/Audiowide-Regular.ttf'],
         weight: 'normal',
         style: 'normal'
       }]

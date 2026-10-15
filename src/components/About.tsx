@@ -90,7 +90,7 @@ export default function About({ onBack }: AboutProps) {
 
         <section className="about-section about-footer">
           <p className="about-copyright">
-            &copy; 2024 TerraAstra. All rights reserved.
+            &copy; 2026 TerraAstra. All rights reserved.
           </p>
           <p className="about-disclaimer">
             All astronomical data is sourced from the SIMBAD database and is subject to their usage terms.

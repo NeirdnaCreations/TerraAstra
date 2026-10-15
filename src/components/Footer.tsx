@@ -9,7 +9,7 @@ export default function Footer({ onAboutClick }: FooterProps) {
   return (
     <footer className="footer">
       <div className="footer-content">
-        <p className="footer-text">&copy; 2024 TerraAstra. All rights reserved.</p>
+        <p className="footer-text">&copy; 2026 TerraAstra. All rights reserved.</p>
         <button className="footer-about-btn" onClick={onAboutClick}>
           About
         </button>
