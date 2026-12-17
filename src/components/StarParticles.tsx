@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from "react";
+import { onModalOpen, onModalClose } from "../lib/modal-events";
 
 interface Particle {
   x: number;
@@ -40,7 +41,8 @@ export default function StarParticles() {
       });
     }
 
-    let animationId: number;
+    let animationId: number | null = null;
+    let openModals = 0;
 
     const animate = () => {
       // Clear canvas
@@ -74,7 +76,26 @@ export default function StarParticles() {
       animationId = requestAnimationFrame(animate);
     };
 
-    animate();
+    const start = () => {
+      if (animationId === null) animationId = requestAnimationFrame(animate);
+    };
+
+    const stop = () => {
+      if (animationId !== null) cancelAnimationFrame(animationId);
+      animationId = null;
+    };
+
+    start();
+
+    // Stop animating while a modal covers the header to save frame time
+    const removeModalOpenListener = onModalOpen(() => {
+      openModals++;
+      stop();
+    });
+    const removeModalCloseListener = onModalClose(() => {
+      openModals = Math.max(0, openModals - 1);
+      if (openModals === 0) start();
+    });
 
     // Handle resize
     const handleResize = () => {
@@ -85,7 +106,9 @@ export default function StarParticles() {
     window.addEventListener("resize", handleResize);
 
     return () => {
-      cancelAnimationFrame(animationId);
+      stop();
+      removeModalOpenListener();
+      removeModalCloseListener();
       window.removeEventListener("resize", handleResize);
     };
   }, []);

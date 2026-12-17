@@ -1,7 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import "./UploadModal.css";
+import { notifyModalOpen, notifyModalClose } from "../lib/modal-events";
 
 interface UploadModalProps {
   isOpen: boolean;
@@ -14,6 +15,12 @@ export default function UploadModal({
   onClose,
   children,
 }: UploadModalProps) {
+  useEffect(() => {
+    if (!isOpen) return;
+    notifyModalOpen();
+    return () => notifyModalClose();
+  }, [isOpen]);
+
   if (!isOpen) return null;
 
   const handleBackdropClick = (e: React.MouseEvent) => {

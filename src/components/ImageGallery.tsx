@@ -27,6 +27,7 @@ export default function ImageGallery({ images }: ImageGalleryProps) {
                 alt={image.title}
                 className="card-image"
                 loading="lazy"
+                decoding="async"
               />
               <div className="card-overlay">
                 <h3 className="card-title">{image.title}</h3>

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import type { AstroImage } from "../lib/types";
 import { getTypeDescription } from "../lib/type-descriptions";
+import { notifyModalOpen, notifyModalClose } from "../lib/modal-events";
 import "./ImageModal.css";
 
 interface ImageModalProps {
@@ -126,6 +127,12 @@ export default function ImageModal({ image, onClose }: ImageModalProps) {
     setIsMounted(true);
   }, []);
 
+  // Let the background animation pause while the modal is visible
+  useEffect(() => {
+    notifyModalOpen();
+    return () => notifyModalClose();
+  }, []);
+
   // Close modal when clicking on backdrop
   const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.target === e.currentTarget) {
@@ -192,6 +199,7 @@ export default function ImageModal({ image, onClose }: ImageModalProps) {
               src={image.imagePath}
               alt={image.title}
               className="modal-image"
+              decoding="async"
             />
           </div>
         </div>
