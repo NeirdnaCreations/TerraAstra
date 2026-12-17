@@ -1,6 +1,11 @@
 import type { CelestialObject } from "./types";
 
-const SIMBAD_TAP_URL = "https://simbad.cds.unistra.fr/simbad/sim-tap/sync";
+// Tried in order. CDS is last because it has been offline during its incident.
+const SIMBAD_TAP_URLS = [
+  "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync",
+  "https://simbad.idia.ac.za/simbad/sim-tap/sync",
+  "https://simbad.cds.unistra.fr/simbad/sim-tap/sync",
+];
 
 /**
  * Converts decimal degrees to hours:minutes:seconds format for RA
@@ -206,6 +211,43 @@ function generateVariations(name: string): string[] {
 }
 
 /**
+ * Sends an ADQL query to the first SIMBAD TAP mirror that responds successfully
+ */
+async function postTapQuery(adqlQuery: string): Promise<Response | null> {
+  for (const url of SIMBAD_TAP_URLS) {
+    try {
+      const response = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          "User-Agent": "TerraAstra/1.0",
+        },
+        body: new URLSearchParams({
+          request: "doQuery",
+          lang: "adql",
+          format: "json",
+          query: adqlQuery,
+        }).toString(),
+        signal: AbortSignal.timeout(15000),
+      });
+
+      console.log(`[TAP] ${url} response status: ${response.status}`);
+
+      if (response.ok) {
+        return response;
+      }
+
+      const errorText = await response.text();
+      console.warn(`[TAP] HTTP ${response.status}: ${errorText.substring(0, 150)}`);
+    } catch (error) {
+      console.warn(`[TAP] Request to ${url} failed:`, error);
+    }
+  }
+
+  return null;
+}
+
+/**
  * Queries Simbad TAP service using ADQL
  * Searches the ident table for exact identifier matches
  */
@@ -237,25 +279,8 @@ async function querySimbadTAP(objectName: string): Promise<CelestialObject | nul
 
       console.log(`[TAP] ADQL Query: ${adqlQuery.substring(0, 150)}...`);
 
-      const response = await fetch(SIMBAD_TAP_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-          "User-Agent": "TerraAstra/1.0",
-        },
-        body: new URLSearchParams({
-          request: "doQuery",
-          lang: "adql",
-          format: "json",
-          query: adqlQuery,
-        }).toString(),
-      });
-
-      console.log(`[TAP] Response status: ${response.status}`);
-
-      if (!response.ok) {
-        const errorText = await response.text();
-        console.warn(`[TAP] HTTP ${response.status}: ${errorText.substring(0, 150)}`);
+      const response = await postTapQuery(adqlQuery);
+      if (!response) {
         continue;
       }
 
