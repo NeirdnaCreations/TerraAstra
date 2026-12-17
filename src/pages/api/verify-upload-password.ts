@@ -20,7 +20,7 @@ export const POST: APIRoute = async ({ request }) => {
     }
 
     // Get hashed password from environment
-    const UPLOAD_PASSWORD_HASH = import.meta.env.UPLOAD_PASSWORD_HASH;
+    const UPLOAD_PASSWORD_HASH = process.env.UPLOAD_PASSWORD_HASH;
 
     if (!UPLOAD_PASSWORD_HASH) {
       console.error("UPLOAD_PASSWORD_HASH not set in environment");

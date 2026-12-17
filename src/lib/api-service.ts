@@ -5,8 +5,8 @@ import { getCachedObject, cacheObject } from "./cache-service";
 const CATALOG_URL = "/data/object-catalog.json";
 
 function getAuthHeader(): string {
-  const API_ID = import.meta.env.API_ID;
-  const API_SECRET = import.meta.env.API_SECRET;
+  const API_ID = process.env.API_ID;
+  const API_SECRET = process.env.API_SECRET;
 
   if (!API_ID || !API_SECRET) {
     throw new Error(

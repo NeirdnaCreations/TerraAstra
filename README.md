@@ -11,7 +11,7 @@ An astrophotography gallery built with Astro and React. Browse images by catalog
 
 ## Requirements
 
-- Node.js 22.12 or newer
+- Node.js 22.23.4 or newer
 
 ## Setup
 
