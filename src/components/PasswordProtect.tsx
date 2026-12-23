@@ -46,9 +46,9 @@ export default function PasswordProtect({
   return (
     <div className="password-protect-container">
       <div className="password-protect-header">
-        <h2>Upload Image</h2>
+        <h2>Access Required</h2>
         <p>
-          This upload form is password protected. Please enter the password to
+          This page is password protected. Please enter the password to
           continue.
         </p>
       </div>

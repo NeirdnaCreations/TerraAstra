@@ -1,6 +1,5 @@
 ---
-import ImageUploadForm from "../components/ImageUploadForm";
-import ImageManager from "../components/ImageManager";
+import UploadPanel from "../components/UploadPanel";
 import StarParticles from "../components/StarParticles";
 import { Font } from "astro:assets";
 ---
@@ -120,8 +119,7 @@ import { Font } from "astro:assets";
                     >
                         Upload Image
                     </h2>
-                    <ImageUploadForm client:load />
-                    <ImageManager client:load />
+                    <UploadPanel client:load />
                 </div>
             </main>
         </div>

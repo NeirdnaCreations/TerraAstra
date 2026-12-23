@@ -9,6 +9,10 @@ import {
   detectImageType,
 } from "../../lib/image-storage";
 import type { AstroImage } from "../../lib/types";
+import {
+  hasValidSession,
+  unauthorizedResponse,
+} from "../../lib/admin-session";
 
 // Mark as server-rendered, not static
 export const prerender = false;
@@ -17,7 +21,11 @@ export const prerender = false;
  * POST /api/upload-image
  * Handles image uploads with metadata
  */
-export const POST: APIRoute = async ({ request }) => {
+export const POST: APIRoute = async ({ request, cookies }) => {
+  if (!hasValidSession(cookies)) {
+    return unauthorizedResponse();
+  }
+
   try {
     // Only accept multipart form data
     if (!request.headers.get("content-type")?.includes("multipart/form-data")) {

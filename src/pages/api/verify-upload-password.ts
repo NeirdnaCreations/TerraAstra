@@ -1,14 +1,16 @@
 import type { APIRoute } from "astro";
 import bcryptjs from "bcryptjs";
+import { SESSION_COOKIE, createSession } from "../../lib/admin-session";
 
 // Mark as server-rendered, not static
 export const prerender = false;
 
 /**
  * POST /api/verify-upload-password
- * Verifies the upload password
+ * Verifies the upload password and starts an admin session.
+ * The session cookie has no expiry, so it is removed when the browser session ends.
  */
-export const POST: APIRoute = async ({ request }) => {
+export const POST: APIRoute = async ({ request, cookies }) => {
   try {
     const { password } = await request.json();
 
@@ -40,7 +42,13 @@ export const POST: APIRoute = async ({ request }) => {
       });
     }
 
-    // Password is correct
+    cookies.set(SESSION_COOKIE, createSession(), {
+      path: "/",
+      httpOnly: true,
+      sameSite: "strict",
+      secure: import.meta.env.PROD,
+    });
+
     return new Response(
       JSON.stringify({ success: true, message: "Password verified" }),
       { status: 200, headers: { "Content-Type": "application/json" } },

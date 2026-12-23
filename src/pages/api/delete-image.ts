@@ -2,6 +2,10 @@ import type { APIRoute } from "astro";
 import { readFile, writeFile, unlink } from "fs/promises";
 import { join } from "path";
 import type { AstroImage } from "../../lib/types";
+import {
+  hasValidSession,
+  unauthorizedResponse,
+} from "../../lib/admin-session";
 
 // Mark as server-rendered, not static
 export const prerender = false;
@@ -14,7 +18,11 @@ const FILE_NAME_PATTERN = /^[a-z0-9][a-z0-9._-]*$/i;
  * Body: { "imagePath": "/images/<file>" }
  * Removes the image from index.json and deletes its file
  */
-export const POST: APIRoute = async ({ request }) => {
+export const POST: APIRoute = async ({ request, cookies }) => {
+  if (!hasValidSession(cookies)) {
+    return unauthorizedResponse();
+  }
+
   let imagePath: unknown;
   try {
     ({ imagePath } = await request.json());
