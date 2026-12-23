@@ -17,7 +17,8 @@ const COLLECTION_OPTIONS = [
   { value: "rcw", label: "RCW (Rodgers, Campbell, Whiteoak)" },
   { value: "sh2", label: "SH2 (Sharpless)" },
   { value: "vdb", label: "VdB (Van den Bergh)" },
-  { value: "other", label: "Other" },
+  { value: "planetary", label: "Planetary" },
+  { value: "star", label: "Star" },
 ] as const;
 
 export default function ImageUploadForm() {

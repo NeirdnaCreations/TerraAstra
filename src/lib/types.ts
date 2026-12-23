@@ -13,7 +13,8 @@ export interface AstroImage {
     | "rcw"
     | "sh2"
     | "vdb"
-    | "other"
+    | "planetary"
+    | "star"
   )[]; // Multiple catalogs (e.g., ["messier", "ngc"])
   imagePath: string; // Path to the edited image
   uploadedAt: string; // ISO timestamp

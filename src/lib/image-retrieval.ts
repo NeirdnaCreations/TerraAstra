@@ -35,7 +35,8 @@ export async function getImagesByCollection(
     | "rcw"
     | "sh2"
     | "vdb"
-    | "other",
+    | "planetary"
+    | "star",
 ): Promise<(AstroImage & { apiData?: any })[]> {
   const images = await getAllStoredImages();
   return images.filter((img) => img.collections.includes(collection));

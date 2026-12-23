@@ -56,7 +56,8 @@ export const POST: APIRoute = async ({ request }) => {
       | "rcw"
       | "sh2"
       | "vdb"
-      | "other"
+      | "planetary"
+      | "star"
     )[] = [];
     try {
       collections = JSON.parse(collectionsStr);

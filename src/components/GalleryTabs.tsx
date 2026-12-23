@@ -15,7 +15,18 @@ type Collection =
   | "rcw"
   | "sh2"
   | "vdb"
-  | "other";
+  | "planetary"
+  | "star";
+
+// Entries saved before "other" was renamed to "planetary"
+function renameLegacyCollection(img: AstroImage): AstroImage {
+  return {
+    ...img,
+    collections: img.collections.map((c) =>
+      (c as string) === "other" ? "planetary" : c,
+    ),
+  };
+}
 
 /**
  * Normalize image to new collections format
@@ -53,7 +64,7 @@ export default function GalleryTabs() {
         if (response.ok) {
           const data = await response.json();
           // Normalize all images to new format
-          const normalized = (data as any[]).map(normalizeImage);
+          const normalized = (data as any[]).map((img) => renameLegacyCollection(normalizeImage(img)));
           setImages(normalized);
         } else {
           console.error("Failed to fetch images: " + response.status);

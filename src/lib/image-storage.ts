@@ -20,7 +20,8 @@ export interface ImageUploadData {
     | "rcw"
     | "sh2"
     | "vdb"
-    | "other"
+    | "planetary"
+    | "star"
   )[];
   imageFile: File;
 }
@@ -36,7 +37,8 @@ const COLLECTION_IDS = [
   "rcw",
   "sh2",
   "vdb",
-  "other",
+  "planetary",
+  "star",
 ];
 
 /**

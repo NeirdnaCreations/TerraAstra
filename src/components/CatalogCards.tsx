@@ -13,7 +13,8 @@ type Collection =
   | "rcw"
   | "sh2"
   | "vdb"
-  | "other";
+  | "planetary"
+  | "star";
 
 interface CatalogCardsProps {
   images: (AstroImage & { apiData?: any })[];
@@ -36,7 +37,8 @@ const CATALOGS: CatalogInfo[] = [
   { id: "rcw", label: "RCW" },
   { id: "sh2", label: "SH2" },
   { id: "vdb", label: "VdB" },
-  { id: "other", label: "Planetary" },
+  { id: "planetary", label: "Planetary" },
+  { id: "star", label: "Star" },
 ];
 
 export default function CatalogCards({
