@@ -67,6 +67,8 @@ export default function ImageModal({ image, onClose }: ImageModalProps) {
   const [loadingApi, setLoadingApi] = useState(!image.apiData);
   const [typeDescription, setTypeDescription] = useState<string | null>(null);
   const [isMounted, setIsMounted] = useState(false);
+  const [isFullSize, setIsFullSize] = useState(false);
+  const [isActualSize, setIsActualSize] = useState(false);
 
   // Fetch API data using the first catalog designation from objectName
   useEffect(() => {
@@ -106,14 +108,17 @@ export default function ImageModal({ image, onClose }: ImageModalProps) {
   // Close modal on ESC key
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
+      if (e.key !== "Escape") return;
+      if (isFullSize) {
+        setIsFullSize(false);
+      } else {
         onClose();
       }
     };
 
     window.addEventListener("keydown", handleEscape);
     return () => window.removeEventListener("keydown", handleEscape);
-  }, [onClose]);
+  }, [onClose, isFullSize]);
 
   // Prevent scroll when modal is open
   useEffect(() => {
@@ -199,8 +204,12 @@ export default function ImageModal({ image, onClose }: ImageModalProps) {
             <img
               src={image.imagePath}
               alt={image.title}
-              className="modal-image"
+              className="modal-image modal-image-zoomable"
               decoding="async"
+              onClick={() => {
+                setIsActualSize(false);
+                setIsFullSize(true);
+              }}
             />
           </div>
         </div>
@@ -383,6 +392,25 @@ export default function ImageModal({ image, onClose }: ImageModalProps) {
           </div>
         </div>
       </div>
+
+      {isFullSize && (
+        <div
+          className="image-fullsize-layer"
+          onClick={() => setIsFullSize(false)}
+        >
+          <img
+            src={image.imagePath}
+            alt={image.title}
+            className={`image-fullsize${isActualSize ? " is-actual-size" : ""}`}
+            title={isActualSize ? "Click to fit screen" : "Click for actual size"}
+            decoding="async"
+            onClick={(e) => {
+              e.stopPropagation();
+              setIsActualSize((value) => !value);
+            }}
+          />
+        </div>
+      )}
     </div>,
     document.body
   ) : null;
