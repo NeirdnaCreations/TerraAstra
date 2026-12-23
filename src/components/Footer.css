@@ -41,6 +41,7 @@
     white-space: nowrap;
     flex-shrink: 0;
     font-family: var(--font-audiowide);
+    text-decoration: none;
 }
 
 .footer-about-btn:hover {

@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { writeFile, readFile } from "fs/promises";
+import { writeFile, readFile, mkdir } from "fs/promises";
 import { join } from "path";
 import probeImageSize from "probe-image-size";
 import {
@@ -126,6 +126,7 @@ export const POST: APIRoute = async ({ request }) => {
     );
 
     try {
+      await mkdir(publicDir, { recursive: true });
       await writeFile(filePath, buffer as any);
     } catch (fileError) {
       console.error("Failed to save image file:", fileError);

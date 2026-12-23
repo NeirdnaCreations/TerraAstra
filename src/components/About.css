@@ -27,6 +27,7 @@
     transition: all 0.2s ease;
     white-space: nowrap;
     font-family: var(--font-audiowide);
+    text-decoration: none;
 }
 
 .about-back-btn:hover {

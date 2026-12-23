@@ -1,16 +1,12 @@
 import React from "react";
 import "./About.css";
 
-interface AboutProps {
-  onBack: () => void;
-}
-
-export default function About({ onBack }: AboutProps) {
+export default function About() {
   return (
     <div className="about-container">
-      <button className="about-back-btn" onClick={onBack}>
+      <a className="about-back-btn" href="/">
         ← Back
-      </button>
+      </a>
 
       <div className="about-content">
         <h1 className="about-title">About TerraAstra</h1>
@@ -59,6 +55,7 @@ export default function About({ onBack }: AboutProps) {
           <ul className="features-list">
             <li><strong>Siril</strong> — for denoising and stretching</li>
             <li><strong>GraXpert</strong> — for editing and bringing out true colors</li>
+            <li><strong>StackingWizard and AstroWizard</strong> — for stacking and editing the images captured</li>
           </ul>
         </section>
 

@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import type { ImageUploadData, AstroImage } from "../lib/image-storage";
 import { validateImageUpload } from "../lib/image-storage";
+import UploadModal from "./UploadModal";
 import "./FormStyles.css";
 
 const COLLECTION_OPTIONS = [
@@ -19,18 +20,15 @@ const COLLECTION_OPTIONS = [
   { value: "other", label: "Other" },
 ] as const;
 
-export default function ImageUploadForm({
-  onUploadComplete,
-}: {
-  onUploadComplete?: () => void;
-}) {
+export default function ImageUploadForm() {
   const [formData, setFormData] = useState<Partial<ImageUploadData>>({
     collections: [],
   });
   const [preview, setPreview] = useState<string | null>(null);
   const [errors, setErrors] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
+  const [showPrompt, setShowPrompt] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
 
   const handleInputChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>,
@@ -117,7 +115,6 @@ export default function ImageUploadForm({
     }
 
     setLoading(true);
-    setSuccess(false);
 
     try {
       // Create FormData for multipart upload
@@ -150,13 +147,8 @@ export default function ImageUploadForm({
       // Reset form
       setFormData({ collections: [] });
       setPreview(null);
-      setSuccess(true);
-
-      // Close modal after success
-      setTimeout(() => {
-        setSuccess(false);
-        onUploadComplete?.();
-      }, 2000);
+      formRef.current?.reset();
+      setShowPrompt(true);
     } catch (error) {
       setErrors([
         error instanceof Error
@@ -170,9 +162,6 @@ export default function ImageUploadForm({
 
   return (
     <div className="upload-form-container">
-      {success && (
-        <div className="upload-success">Image uploaded successfully!</div>
-      )}
 
       {errors.length > 0 && (
         <div
@@ -193,7 +182,11 @@ export default function ImageUploadForm({
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="upload-form-container">
+      <form
+        ref={formRef}
+        onSubmit={handleSubmit}
+        className="upload-form-container"
+      >
         {/* Image Preview */}
         {preview && (
           <div className="upload-preview-container">
@@ -294,6 +287,29 @@ export default function ImageUploadForm({
           {loading ? "Uploading..." : "Upload Image"}
         </button>
       </form>
+
+      <UploadModal isOpen={showPrompt} onClose={() => setShowPrompt(false)}>
+        <div className="upload-prompt">
+          <h2>Image uploaded!</h2>
+          <p>Do you want to upload another image?</p>
+          <div className="upload-prompt-actions">
+            <button
+              type="button"
+              className="upload-submit-btn"
+              onClick={() => setShowPrompt(false)}
+            >
+              Upload another
+            </button>
+            <button
+              type="button"
+              className="upload-secondary-btn"
+              onClick={() => window.location.assign("/")}
+            >
+              Back to home
+            </button>
+          </div>
+        </div>
+      </UploadModal>
     </div>
   );
 }
