@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import type { AstroImage } from "../lib/types";
 import { getTypeDescription } from "../lib/type-descriptions";
+import { UNKNOWN_TYPE_ID, withCurrentFallbackText } from "../lib/simbad-fallbacks";
 import { notifyModalOpen, notifyModalClose } from "../lib/modal-events";
 import "./ImageModal.css";
 
@@ -62,7 +63,7 @@ function getMorphologyDescription(morphType: string): string {
 }
 
 export default function ImageModal({ image, onClose }: ImageModalProps) {
-  const [apiData, setApiData] = useState(image.apiData);
+  const [apiData, setApiData] = useState(() => withCurrentFallbackText(image.apiData));
   const [loadingApi, setLoadingApi] = useState(!image.apiData);
   const [typeDescription, setTypeDescription] = useState<string | null>(null);
   const [isMounted, setIsMounted] = useState(false);
@@ -95,7 +96,7 @@ export default function ImageModal({ image, onClose }: ImageModalProps) {
 
   // Fetch type description when apiData loads
   useEffect(() => {
-    if (apiData?.type?.id) {
+    if (apiData?.type?.id && apiData.type.id !== UNKNOWN_TYPE_ID) {
       getTypeDescription(apiData.type.id).then((desc) => {
         setTypeDescription(desc);
       });

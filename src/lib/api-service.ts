@@ -1,4 +1,5 @@
 import type { CelestialObject } from "./types";
+import { NO_SIMBAD_DATA, NO_SIMBAD_TYPE, UNKNOWN_TYPE_ID } from "./simbad-fallbacks";
 import { fetchObjectInfoFromSimbadTAP } from "./simbad-tap-service";
 import { getCachedObject, cacheObject } from "./cache-service";
 
@@ -107,11 +108,11 @@ async function fetchFromSIMBAD(
       oid: result.main_id,
       name: result.main_id,
       type: {
-        id: result.otype || "unknown",
-        name: result.otype_txt || "Unknown Type",
+        id: result.otype || UNKNOWN_TYPE_ID,
+        name: result.otype_txt || NO_SIMBAD_TYPE,
       },
       subType: {
-        id: result.otype || "unknown",
+        id: result.otype || UNKNOWN_TYPE_ID,
       },
       crossIdentification: result.id
         ? result.id.map((id: any) => ({ name: id, catalogId: null }))
@@ -121,19 +122,19 @@ async function fetchFromSIMBAD(
         equatorial: {
           rightAscension: {
             hours: "",
-            string: coo.ra || "Unknown",
+            string: coo.ra || NO_SIMBAD_DATA,
           },
           declination: {
             degrees: "",
-            string: coo.dec || "Unknown",
+            string: coo.dec || NO_SIMBAD_DATA,
           },
         },
         constellation: {
-          id: coo.constellation || "unknown",
+          id: coo.constellation || UNKNOWN_TYPE_ID,
           short: coo.constellation
             ? coo.constellation.substring(0, 3).toUpperCase()
-            : "UNK",
-          name: coo.constellation || "Unknown",
+            : "",
+          name: coo.constellation || NO_SIMBAD_DATA,
         },
       },
     };
@@ -151,16 +152,16 @@ function createMinimalObject(objectName: string): CelestialObject {
     id: objectName,
     oid: objectName,
     name: objectName,
-    type: { id: "unknown", name: "Unknown Type" },
-    subType: { id: "unknown" },
+    type: { id: UNKNOWN_TYPE_ID, name: NO_SIMBAD_TYPE },
+    subType: { id: UNKNOWN_TYPE_ID },
     crossIdentification: [{ name: objectName, catalogId: null }],
     otherNames: [],
     position: {
       equatorial: {
-        rightAscension: { hours: "", string: "Unknown" },
-        declination: { degrees: "", string: "Unknown" },
+        rightAscension: { hours: "", string: NO_SIMBAD_DATA },
+        declination: { degrees: "", string: NO_SIMBAD_DATA },
       },
-      constellation: { id: "unknown", short: "UNK", name: "Unknown" },
+      constellation: { id: UNKNOWN_TYPE_ID, short: "", name: NO_SIMBAD_DATA },
     },
   };
 }

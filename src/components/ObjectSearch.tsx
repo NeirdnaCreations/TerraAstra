@@ -95,8 +95,9 @@ export default function ObjectSearch() {
             <div className="bg-slate-700/50 p-3 rounded">
               <p className="text-slate-400 text-sm">Constellation</p>
               <p className="text-white font-semibold">
-                {objectData.position.constellation.name} (
-                {objectData.position.constellation.short})
+                {objectData.position.constellation.name}
+                {objectData.position.constellation.short &&
+                  ` (${objectData.position.constellation.short})`}
               </p>
             </div>
 

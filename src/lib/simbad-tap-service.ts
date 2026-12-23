@@ -1,4 +1,5 @@
 import type { CelestialObject } from "./types";
+import { NO_SIMBAD_DATA, NO_SIMBAD_TYPE, UNKNOWN_TYPE_ID } from "./simbad-fallbacks";
 
 // Tried in order. CDS is last because it has been offline during its incident.
 const SIMBAD_TAP_URLS = [
@@ -51,12 +52,12 @@ function parseSimbadResult(row: any, metadata?: any[]): CelestialObject {
     };
   }
 
-  const oid = getValue("oid") || getValue("OID") || getValue("oidref") || "unknown";
+  const oid = getValue("oid") || getValue("OID") || getValue("oidref") || UNKNOWN_TYPE_ID;
   const ra = getValue("ra") || getValue("RA");
   const dec = getValue("dec") || getValue("DEC");
-  const mainId = getValue("main_id") || getValue("MAIN_ID") || "Unknown";
-  const otype = getValue("otype") || getValue("OTYPE") || "unknown";
-  const otypeTxt = getValue("otype_txt") || getValue("OTYPE_TXT") || "Unknown Type";
+  const mainId = getValue("main_id") || getValue("MAIN_ID") || NO_SIMBAD_DATA;
+  const otype = getValue("otype") || getValue("OTYPE") || UNKNOWN_TYPE_ID;
+  const otypeTxt = getValue("otype_txt") || getValue("OTYPE_TXT") || NO_SIMBAD_TYPE;
   const otherNamesStr = getValue("other_names") || getValue("OTHER_NAMES") || "";
   const otherNames = otherNamesStr
     ? otherNamesStr
@@ -75,8 +76,8 @@ function parseSimbadResult(row: any, metadata?: any[]): CelestialObject {
   const raNum = ra ? parseFloat(ra) : null;
   const decNum = dec ? parseFloat(dec) : null;
 
-  const raString = raNum !== null ? decimalToDMS(raNum, true) : "Unknown";
-  const decString = decNum !== null ? decimalToDMS(decNum, false) : "Unknown";
+  const raString = raNum !== null ? decimalToDMS(raNum, true) : NO_SIMBAD_DATA;
+  const decString = decNum !== null ? decimalToDMS(decNum, false) : NO_SIMBAD_DATA;
 
   const celestialObject: CelestialObject = {
     id: mainId,
@@ -108,9 +109,9 @@ function parseSimbadResult(row: any, metadata?: any[]): CelestialObject {
         },
       },
       constellation: {
-        id: "unknown",
-        short: "UNK",
-        name: "Unknown",
+        id: UNKNOWN_TYPE_ID,
+        short: "",
+        name: NO_SIMBAD_DATA,
       },
     },
   };
